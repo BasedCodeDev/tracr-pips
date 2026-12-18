@@ -1,0 +1,11 @@
+{
+  "Running": "Running",
+  "Idle": "Idle",
+  "Finished": "Finished",
+  "Waiting": "Waiting",
+  "Waiting for approval": "Waiting for approval",
+  "Waiting for input": "Waiting for input",
+  "Waiting for approval/input": "Waiting for approval/input",
+  "Error": "Error",
+  "tooltip": "%1 · %2"
+}

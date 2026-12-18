@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "seb.tracr-workspaces",
+  "name": "Tracr Workspaces",
+  "version": "1.0.0",
+  "author": "seb",
+  "description": "Omarchy workspaces with clickable status indicators for displayed Tracr sessions",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Workspaces.qml" },
+  "omarchy": { "clonedFrom": "omarchy.workspaces" },
+  "barWidget": {
+    "displayName": "Tracr Workspaces",
+    "description": "Hover for session details and click to focus a window",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

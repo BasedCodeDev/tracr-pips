@@ -1,0 +1,51 @@
+name: Review Omarchy workspace updates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/sync.py --check && node scripts/test.mjs
+  sync:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: omacom/omarchy
+          path: .tmp/omarchy
+          sparse-checkout: shell/plugins/bar/widgets/Workspaces.qml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Reapply the local patch and verify
+        run: |
+          python3 scripts/sync.py .tmp/omarchy/shell/plugins/bar/widgets/Workspaces.qml
+          python3 scripts/sync.py --check
+          node scripts/test.mjs
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/omarchy-workspaces
+          title: Review upstream Omarchy workspace changes
+          commit-message: Sync Omarchy workspace widget
+          draft: true
+          add-paths: |
+            upstream/Workspaces.qml
+            Workspaces.qml
+          body: |
+            Review upstream QML before merging. Check the patch, live window moves,
+            workspace switching, layout cycling, scrolling and pip focus on Omarchy.

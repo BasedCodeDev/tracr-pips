@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cargo test --locked
+cargo build --locked
+strip -o tracr-pips target/debug/tracr-pips
+chmod 755 tracr-pips
+python3 scripts/sync.py --check
+node scripts/test.mjs
+omarchy plugin validate .

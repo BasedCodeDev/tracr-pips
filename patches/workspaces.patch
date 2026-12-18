@@ -1,0 +1,60 @@
+--- a/Workspaces.qml
++++ b/Workspaces.qml
+@@ -10,6 +10,8 @@
+   id: root
+   moduleName: "omarchy.workspaces"
+ 
++  PipFeed { id: pipFeed }
++
+   // Every monitor has workspaces 1-10 of its own, which Hyprland numbers in a
+   // block of ten per monitor: 1-10, 11-20, and so on (see
+   // default/hypr/monitor-workspaces.lua). Each bar shows its own monitor's block,
+@@ -255,7 +257,10 @@
+     Repeater {
+       model: root.workspaceIds()
+ 
+-      WidgetButton {
++      GridLayout {
++        columns: root.vertical ? 1 : 2
++        columnSpacing: 0
++        rowSpacing: 0
+         required property int modelData
+ 
+         readonly property var workspace: root.workspaceById(modelData)
+@@ -269,18 +274,25 @@
+         Layout.leftMargin: firstGuest && !root.vertical ? Style.space(6) : 0
+         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
+ 
+-        bar: root.bar
+-        text: shown ? root.modeGlyph(root.activeMode) : (slot === root.slots ? "0" : String(slot))
+-        opacity: occupied || shown ? 1 : 0.5
+-        horizontalMargin: 6
+-        verticalPadding: 6
+-        fixedWidth: root.vertical ? root.barSize : Style.space(20)
+-        fixedHeight: root.barSize
+-        onPressed: function() {
+-          if (shown) root.cycleLayout()
+-          else root.focusWorkspace(modelData)
++        WidgetButton {
++          bar: root.bar
++          text: shown ? root.modeGlyph(root.activeMode) : (slot === root.slots ? "0" : String(slot))
++          opacity: occupied || shown ? 1 : 0.5
++          horizontalMargin: 6
++          verticalPadding: 6
++          fixedWidth: root.vertical ? root.barSize : Style.space(20)
++          fixedHeight: root.barSize
++          onPressed: function() {
++            if (shown) root.cycleLayout()
++            else root.focusWorkspace(modelData)
++          }
++          onWheelMoved: function(delta) { root.scrollWorkspaces(delta) }
++        }
++        WorkspacePips {
++          host: root
++          feed: pipFeed
++          workspace: parent.workspace
+         }
+-        onWheelMoved: function(delta) { root.scrollWorkspaces(delta) }
+       }
+     }
+   }
