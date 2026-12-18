@@ -1,12 +1,34 @@
 # Tracr Workspaces
 
-A clone of Omarchy’s Workspaces widget with one pip beside the owning workspace for each displayed Tracr agent. Hover for the status and title. Left-click to focus the session. Scroll anywhere in the group to switch workspaces. Clicking the current workspace still cycles layouts.
+See which [Tracr](https://github.com/BasedCodeDev/tracr) agents are running, waiting or finished without leaving your current workspace. Each displayed session gets a status pip beside its workspace in Omarchy. The pip follows the window when you move it to another workspace or monitor.
 
-## Install and roll back
+![Omarchy workspace bar showing idle circles beside several workspaces and a green running spinner beside workspace 4](docs/tracr-workspaces.png)
 
-Run `./install.sh` from the local Git checkout. It uses Omarchy’s Git installer, disables the old standalone widget if present and enables the clone in the stock widget’s slot. Run `./install.sh --rollback` to restore the stock widget and the installed standalone pips. To return to stock alone, use `omarchy plugin disable seb.tracr-workspaces`.
+Hover over a pip for the session title and status. Click it to focus the session, even on a different workspace. Scroll to switch workspaces or click the active workspace icon to cycle layouts.
 
-For a fresh install without the old widget, run `omarchy plugin add /absolute/path/to/Based.TracrPips --enable`. Use `omarchy plugin update seb.tracr-workspaces` to review and install committed updates from that origin. The repository root is the package. It includes a stripped x86-64 Linux executable because Omarchy does not build plugins during installation. Only install trusted revisions.
+| Pip | Status |
+| --- | --- |
+| Green spinner ⠋ | Running |
+| Pale yellow ○ | Idle |
+| Lavender ✓ | Finished with an unseen result |
+| Orange ? | Waiting for approval, input or both, or waiting without a specified reason |
+| Red ! | Error |
+
+## Install on Omarchy
+
+Use an x86-64 Linux installation of Omarchy with the Quickshell bar and Tracr running. The plugin includes a compiled helper, so you don't need Rust. Omarchy plugins run with your user permissions. Review the repository before enabling it.
+
+```sh
+omarchy plugin add https://github.com/BasedCodeDev/tracr-pips.git --enable
+```
+
+The plugin replaces the built-in Workspaces widget. If you already use the older standalone pips, disable them with `omarchy plugin disable seb.tracr-pips` to avoid duplicates.
+
+To review and install updates, run `omarchy plugin update seb.tracr-workspaces`. To restore the stock workspace widget, run `omarchy plugin disable seb.tracr-workspaces`.
+
+## Local development install
+
+Run `./install.sh` from a local Git checkout to use that checkout as the update source. This disables the old standalone widget if present. Run `./install.sh --rollback` to restore the stock widget and the installed standalone pips.
 
 ## How it works
 
