@@ -12,7 +12,7 @@ Item {
   Component.onCompleted: Feed.attach(root)
   Component.onDestruction: Feed.detach(root)
   readonly property var agents: leader ? leader.sessions : []
-  function focus(token) {
+  function focusSession(token) {
     if (token) Quickshell.execDetached([feed.command[0], "--focus", token])
   }
 

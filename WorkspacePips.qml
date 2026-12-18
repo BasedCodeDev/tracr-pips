@@ -45,7 +45,7 @@ Item {
         pressFeedbackButtons: Qt.LeftButton
         onPressed: function(button) {
           if (button === Qt.LeftButton && agent.target)
-            root.feed.focus(agent.target)
+            root.feed.focusSession(agent.target)
         }
         onWheelMoved: function(delta) { root.host.scrollWorkspaces(delta) }
         centerFigures: false
